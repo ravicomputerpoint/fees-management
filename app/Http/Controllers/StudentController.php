@@ -28,7 +28,8 @@ class StudentController extends Controller
     {
         $academics = Academic::all();
         $grades = Grade::all();
-        return view('students.create',compact('academics','grades'));
+        $latestAcademic = Academic::latest()->first();
+        return view('students.create',compact('academics','grades','latestAcademic'));
     }
 
     /**

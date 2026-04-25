@@ -25,5 +25,7 @@ Route::resource('/payments',PaymentController::class);
 
 Route::get('/get-payments/{student}', [PaymentController::class, 'getPayments']);
 
-Route::get('/get-payments/report', [PaymentController::class, 'getPaymentsReport'])
-    ->name('payments.report');
+Route::get('/get-reports', [PaymentController::class, 'getReports'])
+    ->name('get.reports');
+
+Route::get('/print-reports/{academic_id}/{grade_id}', [PaymentController::class, 'printReports']);

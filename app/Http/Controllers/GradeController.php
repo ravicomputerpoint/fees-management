@@ -23,7 +23,8 @@ class GradeController extends Controller
     public function create()
     {
         $academics = Academic::all();
-        return view('grades.create',compact('academics'));
+         $latestAcademic = Academic::latest()->first();
+        return view('grades.create',compact('academics','latestAcademic'));
     }
 
     /**
@@ -54,7 +55,9 @@ class GradeController extends Controller
      */
     public function edit(Grade $grade)
     {
-        return view('grades.edit',compact('grade'));
+        $academics = Academic::all();
+        $latestAcademic = Academic::latest()->first();
+        return view('grades.edit',compact('grade','academics','latestAcademic'));
     }
 
     /**
@@ -63,9 +66,11 @@ class GradeController extends Controller
     public function update(Request $request, Grade $grade)
     {
         $validate = $request->validate([
-            'name' => 'required'
+            'academic_id' => 'required',
+            'name' => 'required',
+            'fees' => 'required',
+            'exam_fees' => 'required'
         ]);
-
         $grade->update($validate);
 
         return redirect()->route('grades.index')->with('success','Grade Updated Successfully');

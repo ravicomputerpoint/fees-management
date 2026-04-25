@@ -21,18 +21,18 @@
 
                     <div class="row">
 
-                        <div class="col-md-6">
+                        <div class="col-md-6 mt-3">
                             <label>Invoice</label>
                             <input type="text" class="form-control" value="{{ $invoice_no }}" readonly>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-6 mt-3">
                             <label>Date</label>
                             <input type="date" name="date" class="form-control"
                                 value="{{ old('date', now()->format('Y-m-d')) }}">
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-6 mt-3">
                             <label>Academic</label>
                             <select name="academic_id" id="academic_id" class="form-control">
                                 <option value="">Select</option>
@@ -45,7 +45,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-6 mt-3">
                             <label>Grade</label>
                             <select name="grade_id" id="grade_id" class="form-control">
                                 <option value="">Select</option>
@@ -57,7 +57,7 @@
 
                         <div class="col-md-6 mt-3">
                             <label>Student</label>
-                            <select name="student_id" id="student_id" class="form-control select2">
+                            <select name="student_id" id="student_id" class="form-control select2" disabled>
                                 <option value="">Select Student</option>
                                 @foreach($students as $s)
                                 <option 
@@ -183,6 +183,8 @@
 
 $(document).ready(function() {
 
+    let originalOptions = $('#student_id').html();
+
     // ✅ Select2 init
     $('#student_id').select2({
         placeholder: "Search Student...",
@@ -200,6 +202,25 @@ $(document).ready(function() {
         let a = academic.val();
         let g = grade.val();
 
+        // 🔄 restore original list
+        $('#student_id').html(originalOptions);
+
+        // ❌ agar grade select nahi hai → disable student
+        if (!g) {
+            $('#student_id')
+                .html('<option value="">Select Student</option>')
+                .prop('disabled', true);
+
+            student.val(null).trigger('change');
+            $('#previousPayments').html("");
+            return;
+        }
+
+        // ✅ grade select hai → enable student dropdown
+        student.prop('disabled', false);
+
+        let options = '<option value="">Select Student</option>';
+
         $('#student_id option').each(function() {
 
             let opt = $(this);
@@ -209,17 +230,16 @@ $(document).ready(function() {
             let okA = opt.data('academic') == a;
             let okG = opt.data('grade') == g;
 
-            if ((a === "" || okA) && (g === "" || okG)) {
-                opt.show();
-            } else {
-                opt.hide();
+            if ((a === "" || okA) && okG) {
+                options += `<option value="${opt.val()}">${opt.text()}</option>`;
             }
         });
 
-        student.val(null).trigger('change'); // reset + refresh select2
+        $('#student_id').html(options);
+
+        student.val(null).trigger('change');
         $('#previousPayments').html("");
     }
-
     // 🔹 Fetch payments
     function loadPayments() {
 

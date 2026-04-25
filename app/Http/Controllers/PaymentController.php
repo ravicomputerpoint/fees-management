@@ -7,6 +7,7 @@ use App\Models\Grade;
 use App\Models\Payment;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class PaymentController extends Controller
 {
@@ -60,6 +61,16 @@ class PaymentController extends Controller
             'amount'     => $request->amount,
             'description'=> $request->description,
         ]);
+
+        // // ✅ Student fetch
+        // $student = Student::find($request->student_id);
+
+        // if ($student && $student->mobile) {
+
+        //     $message = "Dear Parent, Payment of Rs {$payment->amount} received for {$student->name}. Invoice: {$payment->invoice_no}. Thank you.";
+
+        //     $this->sendSMS($student->mobile, $message);
+        // }
 
         return redirect()->route('payments.show',$payment->id)
             ->with('success', 'Payment Added Successfully!');
@@ -156,8 +167,62 @@ class PaymentController extends Controller
         ]);
     }
 
-    public function getPaymentsReport()
+    public function getReports()
     {
-        return view('payments.report');
+        $academics = Academic::all();
+        $grades = Grade::all();
+        $latestAcademic = Academic::latest()->first();
+        return view('payments.report',compact('academics','grades','latestAcademic'));
     }
+
+    public function printReports($academic_id, $grade_id)
+    {
+        $students = \App\Models\Student::with('grade')
+            ->where('academic_id', $academic_id)
+            ->where('grade_id', $grade_id)
+            ->get();
+
+        $report = [];
+
+        foreach ($students as $student) {
+
+            $payments = \App\Models\Payment::where('student_id', $student->id)->get();
+
+            $paid = $payments->sum('amount');
+
+            $total = ($student->grade->fees ?? 0) + ($student->grade->exam_fees ?? 0);
+
+            $due = $total - $paid;
+
+            $report[] = [
+                'roll_no' => $student->roll_no,
+                'name' => $student->name,
+                'father' => $student->father,
+                'total' => $total,
+                'paid' => $paid,
+                'due' => $due,
+            ];
+        }
+
+        return view('payments.report', [
+            'report' => $report,
+            'academics' => \App\Models\Academic::all(),
+            'grades' => \App\Models\Grade::all(),
+            'selected_academic' => $academic_id,
+            'selected_grade' => $grade_id,
+        ]);
+    }
+
+    // private function sendSMS($mobile, $message)
+    // {
+    //     return Http::withHeaders([
+    //         'authorization' => env('FAST2SMS_API_KEY'),
+    //         'accept' => 'application/json',
+    //     ])->post('https://www.fast2sms.com/dev/bulkV2', [
+    //         'route' => 'q',
+    //         'message' => $message,
+    //         'language' => 'english',
+    //         'numbers' => $mobile,
+    //     ]);
+    // }
 }

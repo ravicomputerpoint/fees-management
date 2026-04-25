@@ -349,7 +349,7 @@ return [
             'submenu' => [
                 [
                     'text' => 'Print Reports',
-                    'url' => '/get-payments/report',
+                    'url' => '/get-reports'
                 ],
             ],
         ],

@@ -12,9 +12,12 @@
                 <div class="form-group">
                     <label for="academic_id">Academic Year</label>
                     <select name="academic_id" id="academic_id" class="form-control">
-                        <option value="">--Select Academic Year--</option>
-                        @foreach ($academics as $academic)
-                            <option value="{{$academic->id}}">{{$academic->name}}</option>
+                        <option value="">Select</option>
+                        @foreach($academics as $a)
+                            <option value="{{ $a->id }}"
+                                {{ isset($latestAcademic) && $a->id == $latestAcademic->id ? 'selected' : '' }}>
+                                {{ $a->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
