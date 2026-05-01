@@ -339,17 +339,29 @@ return [
                     'text' => 'Manage Payments',
                     'url' => '/payments',
                 ],
+                [
+                    'text' => 'Print Reports',
+                    'url' => '/get-reports'
+                ],
             ],
         ],
-        ['header' => 'Reports'],
+        ['header' => 'Bus Payments'],
         [
-            'text' => 'Reports',
+            'text' => 'Bus Payments',
             'icon' => 'fa fa-square',
             'url' => '#',
             'submenu' => [
                 [
+                    'text' => 'Add New Bus Payment',
+                    'url' => '/bus/payments/create',
+                ],
+                [
+                    'text' => 'Manage Bus Payments',
+                    'url' => '/bus/payments',
+                ],
+                [
                     'text' => 'Print Reports',
-                    'url' => '/get-reports'
+                    'url' => '/get-bus-reports'
                 ],
             ],
         ],
@@ -395,6 +407,20 @@ return [
                 [
                     'text' => 'Manage Students',
                     'url' => '/students',
+                ],
+            ],
+        ],
+        [
+            'text' => 'Bus Fees',
+            'icon' => 'fa fa-user',
+            'submenu' => [
+                [
+                    'text' => 'Add New Bus Fees',
+                    'url' => '/bus-fees/create',
+                ],
+                [
+                    'text' => 'Manage Bus Fees',
+                    'url' => '/bus-fees',
                 ],
             ],
         ],
