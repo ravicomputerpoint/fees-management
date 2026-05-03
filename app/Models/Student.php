@@ -17,4 +17,9 @@ class Student extends Model
     {
         return $this->belongsTo(Grade::class);
     }
+
+    public function bus_fee()
+    {
+        return $this->hasOne(\App\Models\BusFees::class, 'route', 'address');
+    }
 }

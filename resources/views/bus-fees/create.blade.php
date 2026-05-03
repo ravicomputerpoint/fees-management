@@ -5,6 +5,15 @@
 @endsection
 
 @section('content_body')
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <form action="{{route('bus-fees.store')}}" method="post">
         @csrf
         <table class="table table-striped">
@@ -17,9 +26,16 @@
             <tbody>
                 @foreach ($routes as $route)
                     <tr>
-                        <td>{{$route->name}}</td>
                         <td>
-                            <input type="text" name="amounts[]" class="form-control">
+                            {{$route->address}}
+                            <input type="hidden" name="routes[]" value="{{$route->address}}">
+                        </td>
+                        <td>
+                            <input type="text" 
+                                name="amounts[]" 
+                                class="form-control"
+                                value="{{ $busFees[$route->address] ?? '' }}"
+                                min=0>
                         </td>
                     </tr>
                 @endforeach

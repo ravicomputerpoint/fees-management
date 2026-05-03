@@ -5,7 +5,7 @@
 @endsection
 
 @section('content_body')
-    <table class="table table-dark table-striped">
+    <table class="table table-dark table-striped table-bordered" id="myTable">
         <thead>
             <tr>
                 <th>Sr</th>

@@ -325,9 +325,9 @@ return [
             'url' => '/home',
             'icon' => 'fa fa-home',
         ],
-        ['header' => 'Payments'],
+        ['header' => 'Fees Payments'],
         [
-            'text' => 'Payments',
+            'text' => 'Fees Payments',
             'icon' => 'fa fa-square',
             'url' => '#',
             'submenu' => [
@@ -353,11 +353,11 @@ return [
             'submenu' => [
                 [
                     'text' => 'Add New Bus Payment',
-                    'url' => '/bus/payments/create',
+                    'url' => '/bus-payments/create',
                 ],
                 [
                     'text' => 'Manage Bus Payments',
-                    'url' => '/bus/payments',
+                    'url' => '/bus-payments',
                 ],
                 [
                     'text' => 'Print Reports',

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('bus_fees', function (Blueprint $table) {
             $table->id();
             $table->string('route');
-            $table->integer('amouont');
+            $table->integer('amount');
             $table->timestamps();
         });
     }
